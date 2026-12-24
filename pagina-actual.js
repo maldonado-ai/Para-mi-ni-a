@@ -1,1 +1,1 @@
-var PAGINA = "prueba";
+var PAGINA = "primera-pagina";
