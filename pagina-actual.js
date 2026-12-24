@@ -8,11 +8,13 @@
 <style>html,body{height:100%;margin:0;background:#0c0b12;color:#f4f1f7;font-family:system-ui,sans-serif;display:grid;place-items:center;text-align:center}a{color:#ff7fb0}</style>
 </head>
 <body>
-<div>Abriendo tu regalo 💖<br><br><small><a id="l" href="#">si no abre, toca aquí</a></small></div>
+<div>Abriendo tu regalo 💖<br><br><small><a id="l" href="primera-pagina/">si no abre, toca aquí</a></small></div>
 <script>
+function ir(p){ p = p || "primera-pagina"; document.getElementById("l").href = p + "/"; location.replace(p + "/"); }
 var s = document.createElement("script");
 s.src = "pagina-actual.js?t=" + Date.now();
-s.onload = function(){ var url = PAGINA + "/"; document.getElementById("l").href = url; location.replace(url); };
+s.onload = function(){ ir(typeof PAGINA !== "undefined" ? PAGINA : window["PÁGINA"]); };
+s.onerror = function(){ ir(); };
 document.body.appendChild(s);
 </script>
 </body>
